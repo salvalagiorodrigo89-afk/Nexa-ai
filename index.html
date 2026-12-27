@@ -1,120 +1,58 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b18">
-<title>NEXA AI</title>
-<style>
-:root{--bg:#090b18;--panel:#15182c;--line:#303052;--muted:#aaa8c8;--purple:#9b75ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f3ff;font-family:system-ui,Arial,sans-serif}
-header{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:900;background:linear-gradient(135deg,#803df5,#2563eb)}
-header strong{font-size:21px;letter-spacing:1px}header strong span{color:#b99aff}
-header small{display:block;color:var(--muted);font-size:12px}
-.layout{display:flex;max-width:1150px;margin:auto;min-height:calc(100vh - 78px)}
-aside{width:190px;padding:18px 12px;border-right:1px solid var(--line);flex-shrink:0}
-nav button{display:block;width:100%;text-align:left;padding:11px;border:0;border-radius:9px;background:transparent;color:#c2bedb;margin-bottom:5px;cursor:pointer}
-nav button.active,nav button:hover{background:#30204f;color:white}
-main{padding:25px;width:100%;min-width:0}.hero{padding:25px;border:1px solid #57407b;border-radius:17px;background:linear-gradient(120deg,#28134e,#142c50);margin-bottom:25px}
-.pill{display:inline-block;background:#30204f;color:#d8c4ff;padding:5px 10px;border-radius:20px;font-size:11px}
-h1{font-size:30px;margin:13px 0 7px}.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tool{background:linear-gradient(145deg,#171a31,#111426);border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;color:white;cursor:pointer;min-height:120px}
-.tool:hover{border-color:var(--purple);transform:translateY(-1px)}.tool .emoji{font-size:25px;margin-bottom:12px}.tool b{display:block;font-size:14px}.tool small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-button.primary{background:linear-gradient(100deg,#803df5,#2563eb);border:0;border-radius:10px;padding:12px 17px;color:white;font-weight:750;cursor:pointer}
-button.secondary{background:#222541;border:1px solid #393b60;border-radius:9px;padding:9px 12px;color:white;cursor:pointer}
-input,textarea,select{background:#0c1020;border:1px solid #383956;border-radius:9px;padding:12px;width:100%;color:white;font:inherit}
-label{font-size:13px;font-weight:650;display:block;margin:13px 0 7px}
-textarea{resize:vertical} .hidden{display:none!important}
-.output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px}
-.scene{border-left:3px solid #9364ff;padding:12px;background:#1a1b32;border-radius:8px;margin:9px 0}
-footer{text-align:center;padding:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-@media(max-width:700px){.layout{display:block}aside{width:100%;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav{display:flex;gap:5px}nav button{width:auto;flex:1;text-align:center;font-size:12px;padding:9px 5px}main{padding:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><div class="logo">N</div><div><strong>NEXA <span>AI</span></strong><small>Sua inteligência em um só lugar</small></div><span class="pill" style="margin-left:auto">VERSÃO 1.0</span></header>
-<div class="layout">
-<aside><nav><button class="active" data-page="home">⌂ Início</button><button data-page="tools">✧ Ferramentas</button><button data-page="history">◷ Histórico</button></nav></aside>
-<main>
-<section id="home"><div class="hero"><span class="pill">✦ BEM-VINDO AO NEXA</span><h1>O que vamos criar hoje?</h1><p class="muted">Escolha uma ferramenta e transforme suas ideias em conteúdo.</p><button class="primary" id="explore">Explorar ferramentas →</button></div><h2>Todas as ferramentas</h2><div class="grid" id="homeTools"></div></section>
-<section id="tools" class="hidden"><h2>Ferramentas IA</h2><p class="muted">Escolha uma ferramenta para começar.</p><div class="grid" id="allTools"></div></section>
-<section id="history" class="hidden"><h2>Seu histórico</h2><p class="muted">Conteúdos gerados nesta visita.</p><div id="historyList"></div></section>
-<section id="work" class="hidden"><button class="secondary" id="back">← Voltar</button><h2 id="toolTitle"></h2><p class="muted" id="toolDesc"></p><div class="panel"><label id="promptLabel">O que deseja criar?</label><textarea id="prompt" rows="4" placeholder="Digite sua ideia..."></textarea>
-<div id="videoOptions" class="hidden">
-<label>Onde será publicado?</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>Status do WhatsApp</option><option>YouTube Shorts</option></select>
-<label>Duração do vídeo</label><select id="duration"><option value="15">15 segundos</option><option value="30" selected>30 segundos</option><option value="60">60 segundos</option></select>
-<label>Estilo do anúncio</label><select id="style"><option>Moderno e chamativo</option><option>Profissional e elegante</option><option>Divertido e descontraído</option><option>Oferta e promoção</option><option>Cinematográfico</option></select>
-<label>Narração</label><select id="voice"><option>Voz animada</option><option>Voz profissional</option><option>Voz descontraída</option><option>Sem narração, só legendas</option></select>
-</div>
-<button class="primary" id="generate" style="width:100%;margin-top:16px">✦ Gerar conteúdo</button>
-<div id="resultArea" class="hidden" style="margin-top:20px"><h3>✧ Seu resultado</h3><div id="result" class="panel output"></div><button class="secondary" id="copy" style="margin-top:12px">▣ Copiar resultado</button></div></div>
-<p class="muted">Esta versão cria textos e roteiros demonstrativos. Ainda não gera áudio nem arquivo MP4 e não está conectada a uma IA real.</p></section>
-</main></div><footer>NEXA AI © 2026 · Criatividade sem limites ✦</footer>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-const tools=[
-{id:'chat',icon:'💬',name:'Chat IA',desc:'Converse e tire dúvidas.',label:'O que você quer perguntar?'},
-{id:'write',icon:'✍️',name:'Escritor IA',desc:'Textos, legendas e mensagens.',label:'Qual texto deseja criar?'},
-{id:'video',icon:'🎬',name:'Roteirista IA',desc:'Roteiros para seus vídeos.',label:'Sobre o que será seu vídeo?'},
-{id:'ideas',icon:'💡',name:'Ideias de negócios',desc:'Ideias para começar.',label:'Que tipo de ideia procura?'},
-{id:'study',icon:'📚',name:'Professor IA',desc:'Aprenda e tire dúvidas.',label:'Qual matéria deseja estudar?'},
-{id:'marketing',icon:'📢',name:'Marketing Studio',desc:'Planeje anúncios e vídeos promocionais.',label:'Descreva o produto, serviço ou negócio que deseja divulgar.'},
-{id:'prompts',icon:'🎨',name:'Criador de prompts',desc:'Comandos para outras IAs.',label:'O que você quer que a IA crie?'}
-];
-let current=null,history=[];
-const card=t=>`<button class="tool" data-tool="${t.id}"><div class="emoji">${t.icon}</div><b>${t.name}</b><small>${t.desc}</small></button>`;
-$('homeTools').innerHTML=tools.map(card).join('');$('allTools').innerHTML=tools.map(card).join('');
-function page(id){['home','tools','history','work'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
-function openTool(id){current=tools.find(t=>t.id===id);if(!current)return;page('work');$('toolTitle').textContent=current.icon+' '+current.name;$('toolDesc').textContent=current.desc;$('promptLabel').textContent=current.label;$('prompt').value='';$('prompt').placeholder='Digite sua ideia aqui...';$('videoOptions').classList.toggle('hidden',id!=='marketing');$('resultArea').classList.add('hidden');$('generate').textContent=id==='marketing'?'🎬 Criar vídeo promocional':'✦ Gerar conteúdo';}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)openTool(b.dataset.tool);});
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='history')renderHistory();});
-$('explore').onclick=()=>page('tools');$('back').onclick=()=>page('tools');
-function makeVideo(p){
-const d=+$('duration').value,platform=$('platform').value,style=$('style').value,voice=$('voice').value;
-const scenes=d===15?[
-['0–3s','ABERTURA','Imagem impactante do produto.','Você já conhece essa novidade?'],
-['3–10s','APRESENTAÇÃO','Mostre o produto de perto e seus benefícios.','Conheça '+p+'!'],
-['10–15s','CHAMADA','Mostre como comprar ou entrar em contato.','Entre em contato e saiba mais!']
-]:d===30?[
-['0–5s','GANCHO','Comece com uma cena que chame a atenção.','Atenção! Temos uma novidade para você!'],
-['5–12s','APRESENTAÇÃO','Mostre o produto, a loja ou o serviço.','Apresentamos '+p+'.'],
-['12–20s','BENEFÍCIOS','Mostre detalhes e diferenciais reais.','Uma opção para quem procura qualidade e praticidade!'],
-['20–26s','DESTAQUE','Mostre o produto em destaque.','Venha conhecer!'],
-['26–30s','CHAMADA FINAL','Exiba contato, perfil ou endereço.','Chame agora e confira!']
-]:[
-['0–8s','ABERTURA','Apresente uma situação que desperte curiosidade.','Está procurando algo especial?'],
-['8–18s','APRESENTAÇÃO','Mostre o negócio e o produto em detalhes.','Conheça '+p+'.'],
-['18–30s','BENEFÍCIOS','Mostre como funciona e seus diferenciais.','Veja o que essa opção pode oferecer!'],
-['30–42s','DEMONSTRAÇÃO','Mostre imagens variadas e detalhes.','Cada detalhe merece atenção!'],
-['42–52s','CONVITE','Mostre o produto ou a loja.','Venha conhecer e conferir!'],
-['52–60s','ENCERRAMENTO','Exiba marca e informações de contato.','Entre em contato hoje mesmo!']
-];
-let out=`🎬 NEXA AI — PLANO DE VÍDEO PROMOCIONAL\n\nPRODUTO/NEGÓCIO: ${p}\nPLATAFORMA: ${platform}\nDURAÇÃO: ${d} segundos\nESTILO: ${style}\nNARRAÇÃO: ${voice}\nFORMATO: vertical 9:16\n\n`;
-scenes.forEach((s,i)=>out+=`CENA ${i+1} | ${s[0]} — ${s[1]}\n🎥 IMAGEM: ${s[2]}\n🎙️ ${voice==='Sem narração, só legendas'?'LEGENDA':'NARRAÇÃO'}: ${s[3]}\n✨ EFEITO: corte dinâmico, texto em destaque e transição suave.\n\n`);
-out+=`📢 LEGENDA PARA PUBLICAÇÃO\nConheça ${p}! Confira os detalhes e entre em contato para saber mais.\n\n#divulgacao #novidade #negocios\n\n⚠️ Confira preços, ofertas, endereço e contato antes de publicar.\n\nEste é um roteiro pronto para produzir o vídeo, não um arquivo MP4 renderizado.`;
-return out;
+JavaScript
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      error: "Método não permitido"
+    });
+  }
+
+  try {
+    const { message } = req.body || {};
+
+    if (!message || typeof message !== "string") {
+      return res.status(400).json({
+        error: "Digite uma mensagem."
+      });
+    }
+
+    const apiKey = process.env.OPENAI_API_KEY;
+
+    if (!apiKey) {
+      return res.status(500).json({
+        error: "A IA ainda não foi configurada."
+      });
+    }
+
+    const response = await fetch(
+      "https://api.openai.com/v1/responses",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: "gpt-4.1-mini",
+          input: message
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(500).json({
+        error: "Não foi possível responder agora."
+      });
+    }
+
+    return res.status(200).json({
+      reply: data.output_text
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      error: "Erro interno do NEXA AI."
+    });
+  }
 }
-function generate(){
-const p=$('prompt').value.trim();if(!p){$('prompt').focus();return;}
-let out;
-if(current.id==='marketing')out=makeVideo(p);
-else if(current.id==='video')out=`ROTEIRO DE VÍDEO\nAssunto: ${p}\n\nABERTURA: Apresente o tema e desperte curiosidade.\nDESENVOLVIMENTO: Mostre os principais detalhes.\nENCERRAMENTO: Convide o público a acompanhar seu conteúdo.\n\n[Modelo demonstrativo]`;
-else if(current.id==='ideas')out=`IDEIAS PARA EXPLORAR\nTema: ${p}\n\n1. Comece com uma versão simples.\n2. Descubra quem pode se interessar.\n3. Teste sua ideia com algumas pessoas.\n4. Melhore com base nas opiniões.\n\n[Modelo demonstrativo]`;
-else if(current.id==='study')out=`MODO DE ESTUDO\nTema: ${p}\n\nEntenda o conceito, veja um exemplo e tente explicar com suas próprias palavras.\n\n[Modelo demonstrativo]`;
-else if(current.id==='prompts')out=`PROMPT\nCrie ${p}. Use estilo moderno, composição organizada, boa iluminação e destaque para o assunto principal.\n\n[Modelo demonstrativo]`;
-else if(current.id==='chat')out=`ASSISTENTE NEXA\nSua pergunta: ${p}\n\nEste é um espaço demonstrativo. A conexão com uma IA real será adicionada depois.`;
-else out=`TEXTO CRIATIVO\n${p}\n\nTransforme sua ideia em realidade! ✨\n\n[Modelo demonstrativo]`;
-$('result').textContent=out;$('resultArea').classList.remove('hidden');history.unshift({name:current.name,prompt:p,result:out});history=history.slice(0,20);
-}
-$('generate').onclick=generate;
-$('copy').onclick=()=>{const t=$('result').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>$('copy').textContent='✓ Copiado!').catch(()=>fallback(t));else fallback(t);};
-function fallback(t){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');$('copy').textContent='✓ Copiado!';}catch(e){$('copy').textContent='Selecione o texto';}x.remove();}
-function renderHistory(){const el=$('historyList');if(!history.length){el.innerHTML='<div class="panel muted">Ainda não há conteúdos gerados nesta visita.</div>';return;}el.innerHTML=history.map((h,i)=>`<div class="panel" style="margin-bottom:10px"><b>${h.name}</b><p class="muted">${h.prompt.replace(/[&<>]/g,'')}</p><button class="secondary" data-h="${i}">Abrir resultado</button></div>`).join('');el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{let h=history[+b.dataset.h];openTool(tools.find(t=>t.name===h.name).id);$('prompt').value=h.prompt;$('result').textContent=h.result;$('resultArea').classList.remove('hidden');});}
-})();
-</script>
-</body></html>
